@@ -5,7 +5,6 @@ import html
 import json
 import os
 import re
-from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 OWNER = "aryamanstha"
@@ -45,7 +44,7 @@ def public_repositories():
     while url:
         page, link_header = github_get(url)
         repositories.extend(page)
-        next_link = re.search(r'<([^>]+)>;\\s*rel="next"', link_header)
+        next_link = re.search(r'<([^>]+)>;\s*rel="next"', link_header)
         url = next_link.group(1) if next_link else None
     return repositories
 
@@ -61,11 +60,12 @@ def language_totals():
 
     if not totals:
         raise RuntimeError("No language data found for public repositories")
-    return sorted(totals.items(), key=lambda item: item[1], reverse=True)[:6]
+    return sorted(totals.items(), key=lambda item: item[1], reverse=True)
 
 
 def render_chart(languages):
     total_bytes = sum(byte_count for _, byte_count in languages)
+    languages = languages[:6]
     width = 495
     height = 68 + 38 * len(languages)
     rows = []
@@ -103,7 +103,7 @@ def main():
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     with open(OUTPUT, "w", encoding="utf-8") as chart:
         chart.write(render_chart(languages))
-    print(f"Updated {OUTPUT} with {len(languages)} languages")
+    print(f"Updated {OUTPUT} with {min(6, len(languages))} languages")
 
 
 if __name__ == "__main__":

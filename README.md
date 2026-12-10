@@ -27,7 +27,7 @@ I'm a developer interested in machine learning, artificial intelligence, data sc
 
 ![Aryaman's GitHub stats](https://github-stats-alpha.vercel.app/api?username=aryamanstha)
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=aryamanstha&layout=compact)
+![Top languages across public repositories](assets/top-languages.svg)
 
 ## Connect
 
